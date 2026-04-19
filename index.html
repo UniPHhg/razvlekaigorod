@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Развлекай город | Магия праздника — Выбор направления</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .choice-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f97316, #ec489a, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+
+        .cards-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .choice-card {
+            background: white;
+            border-radius: 48px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 35px 60px -15px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            padding: 48px 32px 24px;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 5rem;
+            margin-bottom: 24px;
+        }
+
+        .choice-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .choice-card p {
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .card-features {
+            background: #f8fafc;
+            padding: 24px 32px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .card-features ul {
+            list-style: none;
+        }
+
+        .card-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .card-features i {
+            width: 24px;
+            color: #f97316;
+        }
+
+        .city-card .card-header {
+            background: linear-gradient(135deg, #e0f2fe, #fef9c3);
+        }
+
+        .magic-card .card-header {
+            background: linear-gradient(135deg, #fce7f3, #fed7aa);
+        }
+
+        .btn-explore {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: #1e293b;
+            color: white;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .choice-card:hover .btn-explore {
+            background: #f97316;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 48px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .cards-wrapper { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="choice-container">
+        <div class="header">
+            <h1>Выберите ваше приключение</h1>
+            <p>Два бренда — одна философия праздника</p>
+        </div>
+
+        <div class="cards-wrapper">
+            <a href="city.html" class="choice-card city-card">
+                <div class="card-header">
+                    <div class="card-icon">🏙️</div>
+                    <h2>Развлекай город</h2>
+                    <p>Квесты, тимбилдинги, квизы<br>и корпоративные шоу</p>
+                </div>
+                <div class="card-features">
+                    <ul>
+                        <li><i class="fas fa-map-marked-alt"></i> Городские квесты</li>
+                        <li><i class="fas fa-users"></i> Командные игры</li>
+                        <li><i class="fas fa-champagne-glasses"></i> Корпоративы</li>
+                        <li><i class="fas fa-brain"></i> Интеллектуальные битвы</li>
+                    </ul>
+                    <div class="btn-explore">Перейти →</div>
+                </div>
+            </a>
+
+            <a href="magic.html" class="choice-card magic-card">
+                <div class="card-header">
+                    <div class="card-icon">🎈</div>
+                    <h2>Магия праздника</h2>
+                    <p>Детская игровая, аниматоры<br>и волшебные шоу</p>
+                </div>
+                <div class="card-features">
+                    <ul>
+                        <li><i class="fas fa-birthday-cake"></i> Дни рождения</li>
+                        <li><i class="fas fa-magic"></i> Научные и мыльные шоу</li>
+                        <li><i class="fas fa-jumping-rope"></i> Лабиринт и батуты</li>
+                        <li><i class="fas fa-face-grin-tongue-squint"></i> Аниматоры</li>
+                    </ul>
+                    <div class="btn-explore">Перейти →</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

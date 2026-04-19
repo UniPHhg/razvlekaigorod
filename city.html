@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Развлекай город — Тематические программы, Ростовые куклы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at 0% 20%, #ffd6e8 0%, #f0d4ff 30%, #c5e8ff 70%, #b8e1fc 100%); color: #1e1b4b; min-height: 100vh; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        header { background: radial-gradient(circle at 0% 20%, #ffd6e8 0%, #f0d4ff 40%, #c5e8ff 100%); box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08); position: sticky; top: 0; z-index: 100; padding: 8px 0; border-bottom: 1px solid rgba(249, 115, 22, 0.2); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 12px 0; gap: 24px; }
+        .logo { display: flex; align-items: center; gap: 16px; }
+        .logo-icon { display: flex; align-items: center; justify-content: center; }
+        .logo-icon img { max-height: 100px; width: auto; border-radius: 16px; }
+        .logo-text h1 { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #f97316, #a855f7, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -0.5px; }
+        .logo-text p { font-size: 0.8rem; color: #475569; margin-top: 4px; font-weight: 500; }
+        .back-link a { text-decoration: none; color: #f97316; font-weight: 600; font-size: 1rem; padding: 8px 16px; border-radius: 40px; background: rgba(249, 115, 22, 0.15); transition: 0.2s; }
+        .back-link a:hover { background: rgba(249, 115, 22, 0.3); }
+        .hero { background: linear-gradient(120deg, #f97316, #a855f7, #06b6d4); color: white; padding: 60px 0; border-radius: 0 0 48px 48px; margin-bottom: 48px; text-align: center; }
+        .hero h2 { font-size: 2.8rem; margin-bottom: 16px; }
+        .tabs { display: flex; gap: 16px; justify-content: center; margin: 32px 0 24px; flex-wrap: wrap; }
+        .tab-btn { background: white; border: none; padding: 14px 36px; border-radius: 60px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); font-family: inherit; }
+        .tab-btn.active { background: linear-gradient(135deg, #f97316, #a855f7); color: white; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3); }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .section-title { font-size: 1.8rem; margin: 24px 0 24px; border-left: 6px solid #f97316; padding-left: 20px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px; margin-bottom: 48px; }
+        .program-card { background: white; border-radius: 28px; overflow: hidden; transition: 0.2s; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; height: 100%; }
+        .program-card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15); }
+        .card-img { height: 140px; background: linear-gradient(135deg, #fee2e2, #f3e8ff, #cffafe); display: flex; align-items: center; justify-content: center; font-size: 3.8rem; }
+        .card-img img { max-height: 135px; max-width: 135px; object-fit: contain; }
+        .card-content { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+        .price { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, #f97316, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 8px 0; }
+        .feature-list { list-style: none; margin: 12px 0; }
+        .feature-list li { font-size: 0.85rem; padding: 5px 0; display: flex; align-items: center; gap: 8px; }
+        .feature-list i { color: #f97316; width: 20px; }
+        .extra-services { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .extra-tag { background: #fef3c7; color: #d97706; font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+        .btn-details { display: inline-block; margin-top: auto; align-self: flex-start; background: linear-gradient(135deg, #f97316, #a855f7); color: white; padding: 12px 28px; border-radius: 40px; font-weight: 600; transition: 0.2s; border: none; cursor: pointer; font-size: 0.9rem; }
+        .btn-details:hover { transform: scale(1.02); box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4); }
+        .dolls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 28px; }
+        .doll-card { background: white; border-radius: 24px; padding: 24px 16px; text-align: center; transition: 0.2s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; height: 100%; }
+        .doll-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1); }
+        .doll-icon { font-size: 3.5rem; margin-bottom: 12px; }
+        .doll-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .doll-price { background: linear-gradient(135deg, #f97316, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; font-size: 1.1rem; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); justify-content: center; align-items: center; }
+        .modal-content { background: white; border-radius: 40px; max-width: 900px; width: 92%; max-height: 90vh; overflow-y: auto; padding: 32px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-close { position: absolute; top: 20px; right: 24px; font-size: 32px; font-weight: bold; cursor: pointer; color: #94a3b8; transition: 0.2s; z-index: 10; }
+        .modal-close:hover { color: #f97316; }
+        .modal-title { font-size: 2rem; margin-bottom: 8px; background: linear-gradient(135deg, #f97316, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .modal-price { font-size: 1.6rem; font-weight: 800; color: #f97316; margin-bottom: 20px; }
+        .swiper { width: 100%; height: 300px; border-radius: 28px; margin: 16px 0; }
+        .swiper-slide { background: linear-gradient(145deg, #fee2e2, #f3e8ff, #cffafe); border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 5rem; text-align: center; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
+        .modal-description { margin: 20px 0; line-height: 1.6; color: #1e293b; }
+        .modal-description h4 { margin: 16px 0 8px; color: #f97316; }
+        .calculator { background: #f8fafc; border-radius: 24px; padding: 20px; margin: 20px 0; }
+        .calculator h4 { margin-bottom: 16px; }
+        .calc-option { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+        .calc-option:last-child { border-bottom: none; }
+        .calc-option label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .calc-option input { width: 20px; height: 20px; cursor: pointer; }
+        .calc-price { font-weight: 700; color: #f97316; }
+        .total-price { margin-top: 16px; padding-top: 16px; border-top: 2px solid #f97316; text-align: right; font-size: 1.3rem; font-weight: 800; }
+        .total-price span { color: #f97316; font-size: 1.6rem; }
+        .social-links { display: flex; gap: 24px; justify-content: center; margin-top: 16px; }
+        .social-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; background: #f1f5f9; border-radius: 60px; font-size: 2rem; color: #f97316; transition: 0.2s; text-decoration: none; }
+        .social-icon:hover { background: linear-gradient(135deg, #f97316, #a855f7); color: white; transform: translateY(-3px); }
+        .modal-contact { margin-top: 24px; padding-top: 20px; border-top: 2px solid #fee2e2; text-align: center; }
+        .modal-contact .phone-link { font-size: 1.4rem; font-weight: 700; color: #f97316; text-decoration: none; }
+        footer { background: #1e1b4b; color: #cbd5e1; padding: 48px 0; text-align: center; margin-top: 48px; }
+        @media (max-width: 768px) { .hero h2 { font-size: 1.8rem; } .tab-btn { padding: 10px 20px; font-size: 0.85rem; } .modal-content { padding: 20px; } .swiper { height: 220px; } .modal-title { font-size: 1.5rem; } .logo-icon img { max-height: 60px; } .logo-text h1 { font-size: 1.4rem; } .navbar { gap: 16px; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="Properties/LOGO.png" alt="Логотип Развлекай город">
+                </div>
+                <div class="logo-text">
+                    <h1>Развлекай город</h1>
+                    <p>Тематические программы · Ростовые куклы</p>
+                </div>
+            </div>
+            <div class="back-link"><a href="index.html"><i class="fas fa-arrow-left"></i> На главную</a></div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>Сделайте ваш праздник незабываемым</h2>
+        <p>Яркие шоу, уютные гриль-домики и любимые ростовые куклы</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="themes">🎭 Тематические программы</button>
+        <button class="tab-btn" data-tab="grill">🏕️ Гриль-домики</button>
+        <button class="tab-btn" data-tab="dolls">🧸 Ростовые куклы</button>
+    </div>
+
+    <div id="themesTab" class="tab-content active">
+        <h2 class="section-title">🎪 Тематические шоу и квесты</h2>
+        <div class="cards-grid" id="themePrograms"></div>
+    </div>
+
+    <div id="grillTab" class="tab-content">
+        <h2 class="section-title">🔥 Пакеты с арендой гриль-домика</h2>
+        <div class="cards-grid" id="grillPrograms"></div>
+    </div>
+
+    <div id="dollsTab" class="tab-content">
+        <h2 class="section-title">🧸 Ростовые куклы для вашего праздника</h2>
+        <div class="dolls-grid" id="dollsList"></div>
+        <div style="margin-top: 32px; padding: 20px; background: rgba(249,115,22,0.1); border-radius: 24px; text-align: center;">
+            <i class="fas fa-clock"></i> Время работы куклы — до 1 часа | <i class="fas fa-music"></i> Музыкальное сопровождение в подарок
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© Развлекай город — создаём эмоции для детей и взрослых</p>
+        <p style="margin-top: 12px;">+7 (999) 123-45-67 | г. Ангарск, ул. Праздничная, 10</p>
+    </div>
+</footer>
+
+<div id="programModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // НАСТРОЙКИ
+    // ============================================================
+    
+    const PHONE_NUMBER = "+7 (999) 123-45-67";
+    
+    const SOCIAL_LINKS = {
+        telegram: "https://t.me/your_nick",
+        whatsapp: "https://wa.me/79991234567",
+        vk: "https://vk.com/your_club",
+        instagram: "https://instagram.com/your_profile"
+    };
+    
+    // ========== ТЕМАТИЧЕСКИЕ ПРОГРАММЫ С ОБНОВЛЁННЫМИ ЦЕНАМИ ==========
+    
+    const themePrograms = [
+        { 
+            name: "Гарри Поттер", 
+            iconType: "image",
+            iconSrc: "Properties/гарри.png",
+            price: 11000,
+            priceText: "11 000 ₽", 
+            features: [
+                "Два ведущих: Гарри Поттер и Гермиона",
+                "Распределяющая шляпа",
+                "Вспоминаем героев волшебного мира",
+                "Летаем на мётлах",
+                "Мастер-класс по оживлению лягушек",
+                "Дементор",
+                "Пиньята Волан-де-Морт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Погрузитесь в мир волшебства! Гарри и Гермиона проведут настоящее приключение. Детей ждёт распределение по факультетам, полёты на мётлах, магия и сражение с Дементором. В финале — пиньята с сюрпризами.",
+            photos: ["🧙‍♂️", "⚡", "🪄", "🐸", "🔮", "🏆"]
+        },
+        { 
+            name: "Таба-лапка", 
+            iconType: "image",
+            iconSrc: "Properties/таба лапка.png",
+            price: 7500,
+            priceText: "7 500 ₽", 
+            features: [
+                "Яркий тематический реквизит",
+                "ВАУ! Гигантская надувная таба лапка",
+                "Игры с трендовыми антистрессами",
+                "Танцевальный табалалочный челлендж",
+                "Мини таба-лапка всем детям в подарок"
+            ],
+            extraOptions: [
+                { name: "Ростовая кошечка", price: 3000 },
+                { name: "Блеск тату/мини-гримм с лапками", price: 1000 },
+                { name: "Мастер-класс по украшению таба лапки", price: 2000 },
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Самая модная вечеринка с гигантской лапкой! Подарки, танцы и море позитива. Каждый ребёнок получит мини-таба-лапку на память.",
+            photos: ["🐾", "🎵", "🕺", "🎁", "🎂"]
+        },
+        { 
+            name: "Карамелька", 
+            iconType: "image",
+            iconSrc: "Properties/трикота.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Салют из сосисок и рыбок",
+                "Собираем волшебный тортик",
+                "Подвижные игры",
+                "Церемония вручения подарков",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "2-й аниматор Коржик", price: 2500 },
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Сладкое приключение с Карамелькой! Весёлые конкурсы, создание тортика и салют из угощений. Можно добавить второго аниматора — Коржика!",
+            photos: ["🍬", "🧁", "🎈", "🎂", "🎪"]
+        },
+        { 
+            name: "Тик-Ток", 
+            iconType: "image",
+            iconSrc: "Properties/тт.png",
+            price: 8000,
+            priceText: "8 000 ₽", 
+            features: [
+                "Модные челленджи",
+                "Шаровувы",
+                "Попотрясы",
+                "Угадай напиток",
+                "Танцевальный батл",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Самая трендовая вечеринка! Танцевальные батлы, челленджи и музыка, которую обожают дети.",
+            photos: ["📱", "🎵", "🕺", "🎤", "🎂"]
+        },
+        { 
+            name: "Человек-Паук", 
+            iconType: "image",
+            iconSrc: "Properties/челпаук.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Укрываемся от бомбы",
+                "Узнаём свою супер-силу",
+                "Пролазим через коварную паутину",
+                "Проверка меткости на щите",
+                "Церемония вручения подарков",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Станьте супергероями на один день! Школа юного героя: прохождение испытаний и посвящение.",
+            photos: ["🦸‍♂️", "🕸️", "🛡️", "💥", "🎁"]
+        },
+        { 
+            name: "Кукла ЛОЛ", 
+            iconType: "image",
+            iconSrc: "Properties/лол.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Модные челленджи",
+                "Сладкие игры",
+                "Озорные танцы",
+                "Мягкий торт"
+            ],
+            extraOptions: [
+                { name: "Ростовая кукла", price: 2500 },
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Модная вечеринка для маленьких принцесс! Челленджи, сладкие игры, танцы и сюрпризы от кукол LOL.",
+            photos: ["💄", "👗", "🎀", "💎", "👑"]
+        },
+        { 
+            name: "Черепашки Ниндзя", 
+            iconType: "image",
+            iconSrc: "Properties/черепашка.png",
+            price: 7000,
+            priceText: "7 000 ₽", 
+            features: [
+                "Посвящение в Ниндзя",
+                "Собираем большую пиццу",
+                "Проверим скорость на нунчаках",
+                "Задания от Эйприл О'Нил",
+                "Церемония вручения подарков",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Черепашки Ниндзя приглашают на тренировку! Посвящение в ниндзя, сбор гигантской пиццы и задания от Эйприл О'Нил.",
+            photos: ["🐢", "🍕", "🥷", "🗡️", "🎯"]
+        },
+        { 
+            name: "Леди-баг", 
+            iconType: "image",
+            iconSrc: "Properties/леди.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Пробьём дартс-щит",
+                "Узнаем свою супер-силу",
+                "Учимся говорить по-французски",
+                "Танцы супер-кота",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "2-й аниматор Супер-Кот", price: 2500 },
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Станьте супергероем на один день! Вас ждут испытания на силу, ловкость и даже урок французского от супер-кота!",
+            photos: ["🐱", "💪", "🇫🇷", "🎂", "🕺"]
+        },
+        { 
+            name: "Игра в Кальмара", 
+            iconType: "image",
+            iconSrc: "Properties/кальмар.png",
+            price: 8000,
+            priceText: "8 000 ₽", 
+            features: [
+                "Таджи",
+                "Сахарные соты",
+                "Стеклянный мост",
+                "Канат",
+                "Третий лишний",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Знаменитые игры из культового сериала! Детей ждут захватывающие испытания на ловкость, внимание и командный дух.",
+            photos: ["🦑", "🍯", "🌉", "🎂", "🏆"]
+        },
+        { 
+            name: "Лабуба", 
+            iconType: "image",
+            iconSrc: "Properties/лабуба.png",
+            price: 7500,
+            priceText: "7 500 ₽", 
+            features: [
+                "Трендовая и авторская музыка",
+                "Делаем собственный скин Лабубу",
+                "Охота на Лабубу",
+                "Тематический реквизит"
+            ],
+            extraOptions: [
+                { name: "Ростовая Лабуба", price: 3500 },
+                { name: "Аквагримм", price: 2000 },
+                { name: "Воздушные элементы", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Погружение в мир Лабубу! Создаём уникального персонажа, охотимся на Лабубу и танцуем под самые модные треки.",
+            photos: ["🐻‍❄️", "🎨", "🎵", "🎯", "🎂"]
+        },
+        { 
+            name: "Шоу мыльных пузырей", 
+            iconType: "emoji",
+            iconSrc: "🫧",
+            price: 8500,
+            priceText: "8 500 ₽", 
+            features: [
+                "Пузыри от самых маленьких до гигантских",
+                "Человек в пузыре",
+                "Шлейфы пузырей",
+                "Весёлые танцы"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Волшебное шоу с мыльными пузырями! Гигантские пузыри, человек внутри пузыря и незабываемая атмосфера.",
+            photos: ["🫧", "🎭", "✨", "🎪", "🎂"]
+        },
+        { 
+            name: "Нитробар", 
+            iconType: "emoji",
+            iconSrc: "🧪",
+            price: 9000,
+            priceText: "9 000 ₽", 
+            features: [
+                "Готовим коктейли: слоистый коктейль, витаминный шприц, молекулярный мохито",
+                "Круг торнадо",
+                "Color челлендж"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Научное шоу с элементами химии и вкусными коктейлями! Молекулярная кухня и яркие эксперименты.",
+            photos: ["🧪", "🥤", "🌈", "🎂", "🔬"]
+        },
+        { 
+            name: "Wednesday", 
+            iconType: "image",
+            iconSrc: "Properties/уэнсдей.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Уэнсдей и Кошечка",
+                "Зашифрованные песни на виолончели",
+                "Фехтование надувными мечами",
+                "Знаменитый танец",
+                "Церемония вручения подарков",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Таинственная атмосфера семейки Аддамс! Танец Уэнсдей, загадки и необычные развлечения.",
+            photos: ["🖤", "🎻", "⚔️", "🕺", "🎂"]
+        },
+        { 
+            name: "Неоновая вечеринка", 
+            iconType: "image",
+            iconSrc: "Properties/неон.png",
+            price: 8500,
+            priceText: "8 500 ₽", 
+            features: [
+                "Весёлые конкурсы",
+                "Светящийся неоновый реквизит",
+                "Воздушная пушка",
+                "Надувной тоннель и карусель",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Светящаяся вечеринка в темноте! Неоновые краски, воздушная пушка и незабываемые фото.",
+            photos: ["💡", "🎨", "🎵", "✨", "🎂"]
+        },
+        { 
+            name: "Маша и Медведь", 
+            iconType: "image",
+            iconSrc: "Properties/маша.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Тематический реквизит",
+                "Конкурсы и танцы",
+                "Задания от Маши",
+                "Прятки с мишкой",
+                "Церемония вручения подарков",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "В гости к Маше и Медведю! Весёлые игры, прятки и сюрпризы от любимых героев.",
+            photos: ["🐻", "🎀", "🎪", "🎁", "🎂"]
+        },
+        { 
+            name: "Холодное сердце", 
+            iconType: "image",
+            iconSrc: "Properties/эльза.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Эльза и ростовой Олаф",
+                "Ледяные сосульки",
+                "Весёлые танцы",
+                "Тематический реквизит",
+                "Церемония вручения подарков",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Волшебство Эренделла! Эльза, Олаф, ледяные чудеса и настоящая зима посреди праздника.",
+            photos: ["❄️", "👑", "⛄", "✨", "🎂"]
+        },
+        { 
+            name: "Щенячий патруль", 
+            iconType: "image",
+            iconSrc: "Properties/щенки.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Собираем пазл",
+                "Кидаем косточки",
+                "Танцевальный батл",
+                "Церемония вручения подарков",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Команда Щенячьего патруля спешит на помощь! Игры, танцы и спасение города.",
+            photos: ["🐶", "🚒", "🎪", "🎁", "🎂"]
+        },
+        { 
+            name: "Шоу Трансформеров", 
+            iconType: "image",
+            iconSrc: "Properties/трансформеры.png",
+            price: 4500,
+            priceText: "4 500 ₽", 
+            features: [
+                "Проверка силы и ловкости",
+                "Воздушная пушка",
+                "Бой с дымом",
+                "Танцевальные батлы",
+                "Каравай, торт"
+            ],
+            extraOptions: [
+                { name: "Аквагримм", price: 2000 },
+                { name: "Надувные элементы", price: 2000 },
+                { name: "Бумажное шоу", price: 2500 },
+                { name: "Фотограф", price: 4500 }
+            ],
+            fullDescription: "Битва автоботов и десептиконов! Испытания, воздушная пушка и дымовые эффекты.",
+            photos: ["🤖", "⚔️", "💨", "🎵", "🎂"]
+        }
+    ];
+
+    // ========== ГРИЛЬ-ДОМИКИ ==========
+    const grillPrograms = [
+        { name: "Пакет МИНИ", iconType: "emoji", iconSrc: "🏠", price: 8500, priceText: "8 500 ₽", features: ["Аренда домика на 3 часа", "Аниматор 1 час", "Музыкальное сопровождение"], extraOptions: [], fullDescription: "Уютный гриль-домик на 3 часа + аниматор. Идеально для небольшой компании!", photos: ["🏠","🎭","🎵","🎈"] },
+        { name: "Пакет СТАНДАРТ", iconType: "emoji", iconSrc: "⭐", price: 11500, priceText: "11 500 ₽", features: ["Аренда домика на 3 часа", "Аниматор 1 час", "Ростовая кукла или 2-й аниматор", "Музыкальное сопровождение"], extraOptions: [], fullDescription: "Всё из МИНИ плюс ростовой персонаж!", photos: ["⭐","🧸","🎭","🎉"] },
+        { name: "Пакет МАКСИ", iconType: "emoji", iconSrc: "🚀", price: 13000, priceText: "13 000 ₽", features: ["Аренда домика на 3 часа", "Аниматор 1 час", "Батут на всё время", "Музыкальное сопровождение"], extraOptions: [], fullDescription: "Максимум веселья: домик, аниматор и батут на всё время!", photos: ["🚀","🏰","🤸","🎪"] },
+        { name: "ВОЗДУШНОЕ шоу", iconType: "emoji", iconSrc: "🫧", price: 14000, priceText: "14 000 ₽", features: ["Аренда домика на 3 часа", "Аниматор 1 час", "Огромный надувной реквизит", "Музыкальное сопровождение"], extraOptions: [], fullDescription: "Воздушное приключение с гигантскими надувными фигурами!", photos: ["🎈","🫧","📸","🎪"] },
+        { name: "ПЕННАЯ вечеринка", iconType: "emoji", iconSrc: "☁️", price: 14000, priceText: "14 000 ₽", features: ["Аренда домика на 3 часа", "Аниматор 1 час", "Пенная вечеринка", "Музыкальное сопровождение"], extraOptions: [], fullDescription: "Море пены, танцы и веселье!", photos: ["☁️","🕺","💃","🎶"] },
+        { name: "КРАСКИ ШОУ", iconType: "emoji", iconSrc: "🎨", price: 15000, priceText: "15 000 ₽", features: ["Аренда домика на 3 часа", "Аниматор 1 час", "Краски Холли", "Музыкальное сопровождение"], extraOptions: [], fullDescription: "Яркое красочное шоу с безопасными красками Холли.", photos: ["🎨","🌈","🖌️","📸"] },
+        { name: "РОДИТЕЛИ ОТДЫХАЮТ", iconType: "emoji", iconSrc: "😌", price: 17000, priceText: "17 000 ₽", features: ["Аренда домика на 3 часа", "Аниматор 1 час", "Батут", "Присмотр за детьми", "Музыкальное сопровождение"], extraOptions: [], fullDescription: "Пока родители отдыхают, дети под присмотром аниматора на батуте.", photos: ["😌","🧸","🤸","🎪"] }
+    ];
+
+    // ========== РОСТОВЫЕ КУКЛЫ ==========
+    const dolls = [
+        { name: "Жуков", iconType: "emoji", iconSrc: "🎤", price: 5000, priceText: "5 000 ₽", fullDescription: "Яркий и энергичный персонаж, который зажжёт любой праздник!", extraOptions: [], photos: ["🎤","🎵","💃"] },
+        { name: "Меладзе", iconType: "emoji", iconSrc: "🎸", price: 5000, priceText: "5 000 ₽", fullDescription: "Музыкальная кукла с гитарой. Идеально для караоке.", extraOptions: [], photos: ["🎸","🎤","🎶"] },
+        { name: "Медведь", iconType: "emoji", iconSrc: "🐻", price: 4500, priceText: "4 500 ₽", fullDescription: "Милый и добрый медведь — любимец всех малышей.", extraOptions: [], photos: ["🐻","🍯","🎈"] },
+        { name: "Кошечка", iconType: "emoji", iconSrc: "🐱", price: 4500, priceText: "4 500 ₽", fullDescription: "Грациозная и весёлая кошечка.", extraOptions: [], photos: ["🐱","🎀","🐾"] },
+        { name: "Лабуба", iconType: "emoji", iconSrc: "🦁", price: 5000, priceText: "5 000 ₽", fullDescription: "Королевская львица с яркой гривой.", extraOptions: [], photos: ["🦁","👑","✨"] },
+        { name: "Мулатка", iconType: "emoji", iconSrc: "💃", price: 5000, priceText: "5 000 ₽", fullDescription: "Зажигательная танцовщица в стиле латино.", extraOptions: [], photos: ["💃","🎵","🌴"] },
+        { name: "Дмитриенко", iconType: "emoji", iconSrc: "🎭", price: 5500, priceText: "5 500 ₽", fullDescription: "Харизматичный персонаж с чувством юмора.", extraOptions: [], photos: ["🎭","😄","🎪"] },
+        { name: "Пирожков", iconType: "emoji", iconSrc: "🧁", price: 5000, priceText: "5 000 ₽", fullDescription: "Сладкий поварёнок с корзиной пирожков.", extraOptions: [], photos: ["🧁","🍰","🎂"] },
+        { name: "Кукла LOL", iconType: "emoji", iconSrc: "💖", price: 5500, priceText: "5 500 ₽", fullDescription: "Модная кукла для девичьей вечеринки.", extraOptions: [], photos: ["💖","👗","💄"] }
+    ];
+
+    // ========== РЕНДЕРИНГ ==========
+    
+    function getIconHtml(item) {
+        if (item.iconType === "image" && item.iconSrc) {
+            return `<img src="${item.iconSrc}" alt="${item.name}">`;
+        } else {
+            return item.iconSrc;
+        }
+    }
+    
+    function renderThemePrograms() {
+        const container = document.getElementById("themePrograms");
+        container.innerHTML = themePrograms.map((p, idx) => `
+            <div class="program-card">
+                <div class="card-img">${getIconHtml(p)}</div>
+                <div class="card-content">
+                    <h3>${p.name}</h3>
+                    <div class="price">${p.priceText}</div>
+                    <ul class="feature-list">${p.features.slice(0, 4).map(f => `<li><i class="fas fa-star"></i> ${f}</li>`).join('')}</ul>
+                    ${p.features.length > 4 ? `<div style="font-size:0.7rem; color:#f97316; margin-bottom:8px;">+ еще ${p.features.length-4} пунктов</div>` : ''}
+                    <div class="extra-services">
+                        ${p.extraOptions && p.extraOptions.length > 0 ? p.extraOptions.slice(0, 3).map(e => `<span class="extra-tag">➕ ${e.name}</span>`).join('') : ''}
+                        ${p.extraOptions && p.extraOptions.length > 3 ? `<span class="extra-tag">+${p.extraOptions.length-3}</span>` : ''}
+                    </div>
+                    <button class="btn-details" onclick="openModal(${idx}, 'theme')">📖 Подробнее</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderGrillPrograms() {
+        const container = document.getElementById("grillPrograms");
+        container.innerHTML = grillPrograms.map((p, idx) => `
+            <div class="program-card">
+                <div class="card-img">${getIconHtml(p)}</div>
+                <div class="card-content">
+                    <h3>${p.name}</h3>
+                    <div class="price">${p.priceText}</div>
+                    <ul class="feature-list">${p.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}</ul>
+                    <button class="btn-details" onclick="openModal(${idx}, 'grill')">📖 Подробнее</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderDolls() {
+        const container = document.getElementById("dollsList");
+        container.innerHTML = dolls.map((d, idx) => `
+            <div class="doll-card">
+                <div class="doll-icon">${getIconHtml(d)}</div>
+                <h3>${d.name}</h3>
+                <div class="doll-price">${d.priceText} / час</div>
+                <button class="btn-details" style="margin-top: 12px;" onclick="openModal(${idx}, 'doll')">📖 Подробнее</button>
+            </div>
+        `).join('');
+    }
+
+    let activeSwiper = null;
+    let currentItem = null;
+
+    function updateCalculator() {
+        if (!currentItem) return;
+        let total = currentItem.price;
+        const checkboxes = document.querySelectorAll('.calc-option input:checked');
+        checkboxes.forEach(cb => {
+            total += parseInt(cb.getAttribute('data-price'));
+        });
+        const totalElement = document.getElementById('calculatorTotal');
+        if (totalElement) {
+            totalElement.innerHTML = total.toLocaleString('ru-RU') + ' ₽';
+        }
+    }
+
+    function openModal(index, type) {
+        let item;
+        if (type === 'theme') item = themePrograms[index];
+        else if (type === 'grill') item = grillPrograms[index];
+        else item = dolls[index];
+        
+        currentItem = item;
+        
+        const photosHtml = item.photos.map(photo => {
+            const isImageUrl = typeof photo === 'string' && (photo.startsWith('http') || photo.match(/\.(jpg|jpeg|png|webp|gif)$/i));
+            if (isImageUrl) {
+                return `<div class="swiper-slide"><img src="${photo}" alt="Фото программы"></div>`;
+            } else {
+                return `<div class="swiper-slide">${photo}</div>`;
+            }
+        }).join('');
+        
+        let calculatorHtml = '';
+        if (item.extraOptions && item.extraOptions.length > 0) {
+            calculatorHtml = `
+                <div class="calculator">
+                    <h4><i class="fas fa-calculator"></i> Калькулятор стоимости</h4>
+                    ${item.extraOptions.map(opt => `
+                        <div class="calc-option">
+                            <label>
+                                <input type="checkbox" data-price="${opt.price}" onchange="updateCalculator()">
+                                <span>${opt.name}</span>
+                            </label>
+                            <div class="calc-price">+ ${opt.price.toLocaleString('ru-RU')} ₽</div>
+                        </div>
+                    `).join('')}
+                    <div class="total-price">
+                        Итого: <span id="calculatorTotal">${item.price.toLocaleString('ru-RU')} ₽</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        const modalContent = document.getElementById("modalContent");
+        modalContent.innerHTML = `
+            <h2 class="modal-title">${item.name}</h2>
+            <div class="modal-price">${item.priceText}</div>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper" id="swiperWrapper">${photosHtml}</div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <div class="modal-description">
+                <h4><i class="fas fa-info-circle"></i> О программе:</h4>
+                <p>${item.fullDescription || "Яркое мероприятие для детей любого возраста."}</p>
+                ${item.features ? `<h4><i class="fas fa-list-check"></i> Что входит:</h4><ul style="margin-left:20px;">${item.features.map(f => `<li style="margin:5px 0;">✓ ${f}</li>`).join('')}</ul>` : ''}
+            </div>
+            ${calculatorHtml}
+            <div class="modal-contact">
+                <p><strong>📞 Позвоните нам:</strong> <a href="tel:${PHONE_NUMBER.replace(/[^0-9+]/g, '')}" class="phone-link">${PHONE_NUMBER}</a></p>
+                <p><strong>или напишите нам:</strong></p>
+                <div class="social-links">
+                    <a href="${SOCIAL_LINKS.telegram}" target="_blank" class="social-icon"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="${SOCIAL_LINKS.whatsapp}" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="${SOCIAL_LINKS.vk}" target="_blank" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="${SOCIAL_LINKS.instagram}" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById("programModal").style.display = "flex";
+        
+        if (activeSwiper) activeSwiper.destroy(true, true);
+        setTimeout(() => {
+            activeSwiper = new Swiper('.mySwiper', {
+                loop: true,
+                navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                pagination: { el: '.swiper-pagination', clickable: true },
+                spaceBetween: 20,
+                slidesPerView: 1
+            });
+        }, 100);
+    }
+
+    function closeModal() {
+        document.getElementById("programModal").style.display = "none";
+        if (activeSwiper) { activeSwiper.destroy(true, true); activeSwiper = null; }
+        currentItem = null;
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById("programModal");
+        if (event.target === modal) closeModal();
+    }
+
+    function initTabs() {
+        const btns = document.querySelectorAll(".tab-btn");
+        btns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                btns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const tabId = btn.getAttribute("data-tab");
+                document.querySelectorAll(".tab-content").forEach(tab => tab.classList.remove("active"));
+                if (tabId === "themes") document.getElementById("themesTab").classList.add("active");
+                if (tabId === "grill") document.getElementById("grillTab").classList.add("active");
+                if (tabId === "dolls") document.getElementById("dollsTab").classList.add("active");
+            });
+        });
+    }
+
+    renderThemePrograms();
+    renderGrillPrograms();
+    renderDolls();
+    initTabs();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магия праздника — Аренда игровой</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff9f0; color: #1e293b; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        
+        header { background: white; box-shadow: 0 2px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 16px 0; gap: 20px; }
+        .logo h1 { font-size: 1.8rem; font-weight: 800; color: #ec489a; }
+        .logo p { font-size: 0.7rem; color: #64748b; }
+        .back-link a { text-decoration: none; color: #f97316; font-weight: 600; }
+        
+        .hero { background: linear-gradient(120deg, #fbcfe8, #fed7aa); color: #4c1d95; padding: 60px 0; border-radius: 0 0 48px 48px; margin-bottom: 48px; text-align: center; }
+        .hero h2 { font-size: 2.8rem; margin-bottom: 16px; }
+        
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 32px; margin-bottom: 48px; }
+        .program-card { background: white; border-radius: 28px; overflow: hidden; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .program-card:hover { transform: translateY(-6px); }
+        .card-img { height: 160px; background: linear-gradient(135deg, #fce7f3, #fef3c7); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+        .card-content { padding: 28px; }
+        .price { font-size: 1.8rem; font-weight: 800; color: #ec489a; margin: 12px 0 8px; }
+        .feature-list { list-style: none; margin: 16px 0; }
+        .feature-list li { padding: 6px 0; display: flex; align-items: center; gap: 10px; }
+        .feature-list i { color: #ec489a; width: 22px; }
+        .btn-book { display: inline-block; margin-top: 16px; background: #ec489a; color: white; padding: 12px 28px; border-radius: 40px; text-decoration: none; font-weight: 600; transition: 0.2s; border: none; cursor: pointer; }
+        .btn-book:hover { background: #be185d; }
+        
+        .discount-banner { background: linear-gradient(115deg, #831843, #be185d); color: white; border-radius: 36px; padding: 36px; margin: 48px 0; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+        .timer { font-family: monospace; font-size: 2rem; font-weight: 800; background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 60px; }
+        
+        footer { background: #1e1b4b; color: #cbd5e1; padding: 48px 0; text-align: center; margin-top: 48px; }
+        @media (max-width: 768px) { .hero h2 { font-size: 1.8rem; } .timer { font-size: 1.2rem; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>🎈 Магия праздника</h1>
+                <p>Аренда игровой для детей</p>
+            </div>
+            <div class="back-link"><a href="index.html"><i class="fas fa-arrow-left"></i> На главную</a></div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>Уютная игровая для вашего праздника ✨</h2>
+        <p>Арендуйте пространство с лабиринтом, батутами и игрушками</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="discount-banner">
+        <div><h3>🎁 Скидка 10% на аренду</h3><p>При бронировании на выходные дни</p></div>
+        <div class="timer" id="magicTimer">07:00:00:00</div>
+    </div>
+
+    <h2 class="section-title" style="font-size: 2rem; margin: 24px 0 24px; border-left: 6px solid #ec489a; padding-left: 20px;">🏠 Варианты аренды игровой</h2>
+    <div class="cards-grid" id="magicPrograms"></div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© Магия праздника — счастливое детство каждый день</p>
+        <p style="margin-top: 12px;">+7 (999) 987-65-43 | ул. Волшебная, 5 | ежедневно 10:00–20:00</p>
+    </div>
+</footer>
+
+<script>
+    const magicPrograms = [
+        { 
+            name: "Аренда игровой (без программы)", 
+            icon: "🏠", 
+            price: "5 000 ₽ / 3 часа", 
+            features: [
+                "Просторная игровая комната",
+                "Лабиринт и горки",
+                "Батутная зона",
+                "Сухой бассейн с шариками",
+                "Игрушки и конструкторы",
+                "Зона для родителей",
+                "Бесплатный Wi-Fi"
+            ],
+            note: "Вместимость до 20 детей + родители"
+        },
+        { 
+            name: "Аренда игровой + аниматор", 
+            icon: "🎭", 
+            price: "8 500 ₽ / 3 часа", 
+            features: [
+                "Всё из пакета 'Без программы'",
+                "Профессиональный аниматор (1 час)",
+                "Конкурсы и игры",
+                "Музыкальное сопровождение",
+                "Фотозона"
+            ],
+            note: "Аниматор на выбор: клоун, принцесса, супергерой"
+        }
+    ];
+
+    function renderMagicPrograms() {
+        const container = document.getElementById("magicPrograms");
+        container.innerHTML = magicPrograms.map(p => `
+            <div class="program-card">
+                <div class="card-img">${p.icon}</div>
+                <div class="card-content">
+                    <h2 style="font-size: 1.6rem;">${p.name}</h2>
+                    <div class="price">${p.price}</div>
+                    <ul class="feature-list">
+                        ${p.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}
+                    </ul>
+                    ${p.note ? `<div class="note" style="background: #fce7f3; padding: 10px; border-radius: 16px; font-size: 0.8rem; margin-top: 12px;"><i class="fas fa-info-circle"></i> ${p.note}</div>` : ''}
+                    <button class="btn-book" onclick="alert('Свяжитесь с нами: +7 (999) 987-65-43')">Забронировать →</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function startMagicTimer() {
+        let end = localStorage.getItem("magicDiscountEnd");
+        if (!end) { let d = new Date(); d.setDate(d.getDate() + 7); end = d.getTime(); localStorage.setItem("magicDiscountEnd", end); }
+        function update() {
+            let diff = end - new Date().getTime();
+            if (diff < 0) { document.getElementById("magicTimer").innerHTML = "Акция действует!"; return; }
+            let days = Math.floor(diff / 86400000);
+            let hours = Math.floor((diff % 86400000) / 3600000);
+            let mins = Math.floor((diff % 3600000) / 60000);
+            let secs = Math.floor((diff % 60000) / 1000);
+            document.getElementById("magicTimer").innerHTML = `${days}д ${hours.toString().padStart(2,'0')}:${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+        }
+        update(); setInterval(update, 1000);
+    }
+
+    renderMagicPrograms();
+    startMagicTimer();
+</script>
+</body>
+</html>
